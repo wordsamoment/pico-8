@@ -1,3 +1,4 @@
+------ ghost.lua -----------------------
 ---- CALCULATIONS -----------------------
 -- https://nerdyteachers.com/PICO-8/Collision/101
 function ghostWorldBoundaryCollision()
@@ -30,40 +31,34 @@ function ghostIsWallColliding(wall)
 end
 
 function ghostFalling()
-	if not ghostIsTouchingFloor() then
-		GHOST.y = GHOST.y - (GHOST.vertical_speed * DELTATIME)
-		GHOST.vertical_speed = GHOST.vertical_speed + ((-300 * GAME.speed) * DELTATIME)
-	end
+	-- if not ghostIsTouchingFloor() then
+	GHOST.y = GHOST.y - (GHOST.vertical_speed * DELTATIME)
+	GHOST.vertical_speed = GHOST.vertical_speed + ((-300 * GAME.speed) * DELTATIME)
+	-- end
 end
 
 function ghostJump()
-	GHOST.jump_speed = GAME.speed * 90
 	if btnp(❎) then
 		GHOST.vertical_speed = GHOST.jump_speed
 		GHOST.jumping = true
-		TIMER.ghost_jumping = 0.2
+		TIMER.ghost_jumping = DURATION.ghost_jumping
 		sfx(0)
+	end
+
+	if TIMER.ghost_jumping == 0 then
+		GHOST.jumping = false
 	end
 end
 
 function ghostUpdateSprite()
 	local sprite_offset = 0
 
-	if TIMER.time_between_sprites == 0 then
-		TIMER.time_between_sprites = 0.2
+	if TIMER.ghost_time_between_sprites == 0 then
+		TIMER.ghost_time_between_sprites = DURATION.ghost_time_between_sprites
 		GHOST.sprite_choice = 1 - GHOST.sprite_choice
 		-- This always flips between 1 and 0
 		-- sprite_choice = 1 - 1 = 0
 		-- sprite_choice = 1 - 0 = 1
-	end
-
-	if TIMER.ghost_jumping == 0 then
-		GHOST.jumping = false
-	end
-
-	if TIMER.ghost_invisible == 0 then
-		sfx(-2)
-		GHOST.invisible = false
 	end
 
 	if GHOST.jumping then
@@ -76,6 +71,12 @@ function ghostUpdateSprite()
 
 	GHOST.current_sprite = GHOST.sprite_choice + sprite_offset
 	-- Rewrite with sset, no multiple sprites of the ghost.
+end
+
+function ghostMainMenuAnimation()
+	GHOST.y = sin(time() / 2) * 4 + 50
+	-- GHOST.x_main_menu = cos(time() / 10) * 4 + 90
+	-- GHOST.x_main_menu = cos(time() / 2) + 90
 end
 
 function ghostCalculateBehavior()

@@ -1,9 +1,10 @@
+------ particles.lua -----------------------
 ---- GHOST PARTICLE CALCULATIONS -----------------------
 
 function ghostParticlesSpawn(ghost_x)
 	if TIMER.ghost_particle_spawn_time == 0 then
 		add(GHOST_PARTICLES, { x = ghost_x + 1 - rnd(2), y = GHOST.y + 6 + rnd(2), speed = 0.1, life = 40 })
-		TIMER.ghost_particle_spawn_time = 1
+		TIMER.ghost_particle_spawn_time = DURATION.ghost_particle_spawn_time
 	end
 end
 

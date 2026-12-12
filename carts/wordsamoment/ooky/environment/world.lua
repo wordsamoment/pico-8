@@ -60,5 +60,27 @@ function moonDraw()
 end
 
 function mainSceneDraw()
+	-- rectfill(0, 80, 127, 127, COLORS.plum)
+	-- line(0, 82, 127, 82, COLORS.midnight)
+	-- line(0, 84, 127, 84, COLORS.midnight)
+	-- line(0, 86, 127, 86, COLORS.midnight)
+
+	-- rectfill(0, 20, 127, 40, COLORS.plum)
+	-- fillp(0x8282)
+	-- palt(COLORS.green, false)
+	-- rectfill(0, 20, 127, 40, COLORS.green)
+
+	-- palt(COLORS.black, false)
+	-- fillp(0xfbfe)
+
+	-- -- or 0x33cc
+
+	-- rectfill(0, 60, 70, 70, COLORS.midnight)
+	-- fillp(0x401)
+
+	-- rectfill(0, 71, 70, 80, COLORS.midnight)
+	-- line(0, 70, 127, 75, COLORS.black)
+	-- rectfill(0, 20, 127, 40, COLORS.midnight)
+
 	moonDraw()
 end

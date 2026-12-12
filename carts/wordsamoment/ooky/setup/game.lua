@@ -1,19 +1,23 @@
 function globalVariablesCreate()
 	MODE = {
-		main_menu = false,
-		main_menu_to_gameplay = false,
-		gameplay = false,
+		main_menu = true,
+		main_menu_to_gameplay = true,
+		gameplay = true,
 		game_over = false
 	}
 
 	DURATION = {
-		main_menu_transition = 2,
+		main_menu_transition = 1,
+		ghost_time_between_sprites = 0.2,
+		ghost_jumping = 0.4,
 		ghost_invisible = 3,
-		ghost_invisible_cooldown = 6
+		ghost_invisible_cooldown = 6,
+		ghost_particle_spawn_time = 1,
+		skill_icon_animation = 1
 	}
 
 	MAIN_MENU = {
-		name_position = { x = 10, y = 30, x_end = -60 },
+		name_position = { x = 10, y = 30, x_end = -50 },
 		current_option = 1,
 		options = {
 			{ label = "nEW GAME", select_arrow_y = 48 },
@@ -66,6 +70,9 @@ function globalVariablesCreate()
 
 	SCORE = { count = 0 }
 
+	MUSIC = { stopped = true, fade = 2500, SONGS = { main_menu = 0 } }
+
+	-- Reset all TIMERS to 0.
 	for name, time in pairs(TIMER) do
 		TIMER[name] = 0
 	end

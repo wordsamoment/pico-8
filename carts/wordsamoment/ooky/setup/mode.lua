@@ -7,8 +7,11 @@ end
 
 -- Main Menu mode
 function mainMenuModeUpd()
+	startMusic(0)
+	mainMenuNavigateOptions()
 	mainMenuExecuteSelectedOption()
 	ghostUpdateSprite()
+	ghostMainMenuAnimation()
 	ghostParticlesSpawn(GHOST.x_main_menu)
 	ghostParticlesMove()
 end
@@ -17,12 +20,12 @@ function mainMenuModeDrw()
 	mainSceneDraw()
 	environmentUpdate()
 	mainMenuDraw()
-	mainMenuNavigateOptions()
 	ghostDraw(GHOST.x_main_menu, GHOST.y)
 end
 
 -- Main Menu transition to Gameplay mode
 function mainMenuTransitionToGameplayModeUpd()
+	stopMusic()
 	transitionMainMenuToGameplayUpd()
 	ghostUpdateSprite()
 	ghostParticlesMove()
@@ -45,7 +48,7 @@ function gameplayModeUpd()
 	ghostUpdateSprite()
 	wallCalculateBehavior()
 	scoreIncrease()
-	if isGameOver() then setActiveMode("game_over") end
+	-- if isGameOver() then setActiveMode("game_over") end
 end
 
 function gameplayModeDrw()

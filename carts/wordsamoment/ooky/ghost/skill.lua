@@ -1,3 +1,4 @@
+------ skill.lua -----------------------
 ---- CALCULATIONS -----------------------
 function ghostInvisibleSkillUpdate()
 	if TIMER.ghost_invisible_cooldown == 0 then
@@ -8,31 +9,36 @@ function ghostInvisibleSkillUpdate()
 			TIMER.ghost_invisible_cooldown = DURATION.ghost_invisible_cooldown
 		end
 	end
+
+	if TIMER.ghost_invisible == 0 then
+		sfx(-2)
+		GHOST.invisible = false
+	end
 end
 
 ---- DRAWING -----------------------
 function ghostInvisibleSkillIconDraw()
+	palt(COLORS.midnight, true)
+	palt(COLORS.black, false)
 	if MODE.game_over then
 		spr(10, 2, 110, 2, 2)
 	else
 		if TIMER.skill_icon_animation == 0 then
-			TIMER.skill_icon_animation = 1
+			TIMER.skill_icon_animation = DURATION.skill_icon_animation
 			GHOST_SKILL.icon_y_offset = 1 - GHOST_SKILL.icon_y_offset
 		end
 
-		-- also make elapsedTime a local or smth
-		elapsedTime = (TIMER.ghost_invisible_cooldown / DURATION.ghost_invisible_cooldown)
-		GHOST_SKILL.circle_cooldown.radius = 8 + (0 - 8) * elapsedTime
+		local elapsedTime = (TIMER.ghost_invisible_cooldown / DURATION.ghost_invisible_cooldown)
+		local skillHeight = 0 + (2 - 0) * elapsedTime
+		-- 2 is the total height needed to draw the full icon sprite (it's 2 sprites)
 
-		palt(COLORS.dark_blue, true)
-		palt(COLORS.black, false)
 		if TIMER.ghost_invisible_cooldown == 0 then
 			spr(12, 2, 110 - GHOST_SKILL.icon_y_offset, 2, 2)
 		else
-			spr(10, 2, 110, 2, 2)
-			circ(GHOST_SKILL.circle_cooldown.center_x, GHOST_SKILL.circle_cooldown.center_y, GHOST_SKILL.circle_cooldown.radius, GHOST_SKILL.circle_cooldown.color)
+			spr(12, 2, 110, 2, 2)
+			spr(10, 2, 110, 2, skillHeight)
 		end
-		palt(COLORS.dark_blue, false)
+		palt(COLORS.midnight, false)
 		palt(COLORS.black, true)
 	end
 end

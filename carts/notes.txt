@@ -62,3 +62,27 @@ Number 	Hex color 	Name *
 141 / -3 	#754665 	mauve
 142 / -2 	#FF6E59 	coral
 143 / -1 	#FF9D81 	salmon
+
+
+
+
+
+
+ PRINT(STR, X, Y, [COL])
+PRINT(STR, [COL])
+
+Print a string STR and optionally set the draw colour to COL.
+
+Shortcut: written on a single line, ? can be used to call print without brackets:
+
+?"HI"
+
+When X, Y are not specified, a newline is automatically appended. This can be omitted by ending the string with an explicit termination control character:
+
+?"THE QUICK BROWN FOX\0"
+
+Additionally, when X, Y are not specified, printing text below 122 causes the console to scroll. This can be disabled during runtime with POKE(0x5f36,0x40).
+
+PRINT returns the right-most x position that occurred while printing. This can be used to find out the width of some text by printing it off-screen:
+
+W = PRINT("HOGE", 0, -20) -- returns 16

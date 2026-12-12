@@ -1,12 +1,20 @@
 function mainMenuDraw()
-	print("oOKY", MAIN_MENU.name_position.x, MAIN_MENU.name_position.y, COLORS.green)
-	print("\n\n", MAIN_MENU.name_position.x + 8, MAIN_MENU.name_position.y, COLORS.green)
+	printMainMenu()
+end
 
-	for option in all(MAIN_MENU.options) do
-		print(option.label .. "\n", COLORS.green)
+function printMainMenu()
+	print("oOKY", MAIN_MENU.name_position.x, MAIN_MENU.name_position.y, COLORS.dark_purple)
+	print("\n\n", MAIN_MENU.name_position.x + 8, MAIN_MENU.name_position.y, COLORS.dark_purple)
+
+	for index, option in ipairs(MAIN_MENU.options) do
+		if MAIN_MENU.current_option == index then
+			print(option.label .. "\n", COLORS.pink)
+		else
+			print(option.label .. "\n", COLORS.dark_purple)
+		end
 	end
 
-	print(chr(23), MAIN_MENU.name_position.x, MAIN_MENU.options[MAIN_MENU.current_option].select_arrow_y, COLORS.green)
+	print(chr(23), MAIN_MENU.name_position.x, MAIN_MENU.options[MAIN_MENU.current_option].select_arrow_y, COLORS.pink)
 end
 
 function mainMenuNavigateOptions()
