@@ -8,6 +8,7 @@ function globalVariablesCreate()
 
 	DURATION = {
 		main_menu_transition = 1,
+		main_menu_arrow_offset_animation = 0.5,
 		ghost_time_between_sprites = 0.2,
 		ghost_jumping = 0.4,
 		ghost_invisible = 3,
@@ -24,7 +25,8 @@ function globalVariablesCreate()
 			{ label = "hIGH SCORES", select_arrow_y = 60 },
 			{ label = "qUIT", select_arrow_y = 72 }
 		},
-		transition = 1
+		transition = 1,
+		arrow_x_offset = 0
 	}
 
 	GAME = {

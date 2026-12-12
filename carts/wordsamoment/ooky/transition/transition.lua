@@ -10,5 +10,5 @@ function transitionMainMenuToGameplayUpd()
 end
 
 function transitionMainMenuToGameplayDrw()
-	printMainMenu()
+	mainMenuPrint()
 end

@@ -43,7 +43,7 @@ function _draw()
 	-- PRINT:log(MODE.main_menu)
 	-- PRINT:log(MODE.gameplay)
 	-- PRINT:log(MODE.game_over)
-	-- windowFrameDraw()
+	windowFrameDraw()
 	-- ghostDrawHitBox()
 end
 
