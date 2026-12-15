@@ -7,7 +7,7 @@ function globalVariablesCreate()
 	}
 
 	DURATION = {
-		main_menu_transition = 1,
+		main_menu_transition = 1.2,
 		main_menu_arrow_offset_animation = 0.5,
 		ghost_time_between_sprites = 0.2,
 		ghost_jumping = 0.4,
@@ -18,15 +18,16 @@ function globalVariablesCreate()
 	}
 
 	MAIN_MENU = {
-		name_position = { x = 10, y = 30, x_end = -50 },
+		name_position = { x = 10, y = 30, x_end = -60 },
+		menu_position = { x = 18, y = 40 },
+		arrow_position = { x = 10, y },
 		current_option = 1,
 		options = {
-			{ label = "nEW GAME", select_arrow_y = 48 },
-			{ label = "hIGH SCORES", select_arrow_y = 60 },
-			{ label = "qUIT", select_arrow_y = 72 }
+			{ label = "new game", select_arrow_y = 48 },
+			{ label = "high scores", select_arrow_y = 60 },
+			{ label = "quit", select_arrow_y = 72 }
 		},
-		transition = 1,
-		arrow_x_offset = 0
+		menu_text_style = { default = "\f3\^offf", focused = "\fb\^oaff" }
 	}
 
 	GAME = {
@@ -49,6 +50,8 @@ function globalVariablesCreate()
 		inner_shadow = { center_x = 117, center_y = 10, radius = 15, start_radius = 18, end_radius = 20, duration = 9, elapsed_time = 0 },
 		crater = { duration = 2 }
 	}
+
+	STARS = {}
 
 	WALLS = {}
 

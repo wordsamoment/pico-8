@@ -34,7 +34,13 @@ function environmentUpdate()
 	shadowMoonUpdate()
 	craterMoonUpdate()
 end
+
+function starsUpdate()
+end
 ---- DRAWING -----------------------
+
+function starsDraw()
+end
 function moonDraw()
 	if TIMER.moon_inner_shadow == 0 then
 		TIMER.moon_inner_shadow = MOON.inner_shadow.duration
@@ -49,7 +55,6 @@ function moonDraw()
 	fillp(0xa5a5)
 	circ(MOON.inner_shadow.center_x, MOON.inner_shadow.center_y, MOON.inner_shadow.radius, COLORS.black)
 	-- change moon color on level difficutly
-	-- circfill(117, 10, MOON.shadow_radius - 1, COLORS.midnight)
 	fillp()
 	-- reset
 
@@ -60,27 +65,16 @@ function moonDraw()
 end
 
 function mainSceneDraw()
-	-- rectfill(0, 80, 127, 127, COLORS.plum)
-	-- line(0, 82, 127, 82, COLORS.midnight)
-	-- line(0, 84, 127, 84, COLORS.midnight)
-	-- line(0, 86, 127, 86, COLORS.midnight)
+	local sky_gap = 90
+	-- Sky Division
+	rectfill(0, sky_gap, 127, sky_gap * 2, COLORS.midnight)
 
-	-- rectfill(0, 20, 127, 40, COLORS.plum)
-	-- fillp(0x8282)
-	-- palt(COLORS.green, false)
-	-- rectfill(0, 20, 127, 40, COLORS.green)
+	fillp(0x8345)
+	rectfill(0, sky_gap, 127, sky_gap + 6, 0x0F)
+	fillp(0x1c2a)
+	rectfill(0, sky_gap - 3, 127, sky_gap, 0xF0)
 
-	-- palt(COLORS.black, false)
-	-- fillp(0xfbfe)
-
-	-- -- or 0x33cc
-
-	-- rectfill(0, 60, 70, 70, COLORS.midnight)
-	-- fillp(0x401)
-
-	-- rectfill(0, 71, 70, 80, COLORS.midnight)
-	-- line(0, 70, 127, 75, COLORS.black)
-	-- rectfill(0, 20, 127, 40, COLORS.midnight)
+	fillp()
 
 	moonDraw()
 end

@@ -28,6 +28,7 @@ function mainMenuTransitionToGameplayModeUpd()
 	stopMusic()
 	transitionMainMenuToGameplayUpd()
 	ghostUpdateSprite()
+	ghostMainMenuAnimation()
 	ghostParticlesMove()
 end
 

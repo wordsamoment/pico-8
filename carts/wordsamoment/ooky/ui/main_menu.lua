@@ -1,30 +1,29 @@
 function mainMenuDraw()
-	mainMenuArrowOffSetUpdate()
+	mainMenuArrowOffsetUpdate()
 	mainMenuPrint()
 end
 
-function mainMenuArrowOffSetUpdate()
+function mainMenuArrowOffsetUpdate()
 	if TIMER.main_menu_arrow_offset_animation == 0 then
 		TIMER.main_menu_arrow_offset_animation = DURATION.main_menu_arrow_offset_animation
-		MAIN_MENU.arrow_x_offset = 1 - MAIN_MENU.arrow_x_offset
+		-- MAIN_MENU.arrow_x_offset = 1 - MAIN_MENU.arrow_x_offset
+		MAIN_MENU.arrow_position.x = -MAIN_MENU.arrow_position.x + 21
 	end
 end
 
 function mainMenuPrint()
-	local arrow_position
-	print("\^w\^t" .. "oOKY", MAIN_MENU.name_position.x, MAIN_MENU.name_position.y, COLORS.pink)
-	print("\n\n", MAIN_MENU.name_position.x + 8, MAIN_MENU.name_position.y, COLORS.dark_purple)
-
+	print("\^w\^t" .. "oOKY", MAIN_MENU.name_position.x, MAIN_MENU.name_position.y, COLORS.green)
 	for index, option in ipairs(MAIN_MENU.options) do
+		print(MAIN_MENU.menu_text_style.default .. option.label, MAIN_MENU.menu_position.x, MAIN_MENU.menu_position.y + (11 * index), COLORS.dark_purple)
 		if MAIN_MENU.current_option == index then
-			arrow_position = "\*" .. index + 7 .. "\n"
-			print(option.label .. "\n", COLORS.pink)
-		else
-			print(option.label .. "\n", COLORS.dark_purple)
+			MAIN_MENU.arrow_position.y = MAIN_MENU.menu_position.y + (11 * index)
+			print(MAIN_MENU.menu_text_style.focused .. option.label, MAIN_MENU.menu_position.x, MAIN_MENU.menu_position.y + (11 * index), COLORS.pink)
+			print(chr(23), MAIN_MENU.arrow_position.x, MAIN_MENU.menu_position.y + (11 * index), COLORS.green)
 		end
 	end
-	print(arrow_position .. chr(23), MAIN_MENU.name_position.x + MAIN_MENU.arrow_x_offset, arrow_position, COLORS.pink)
 end
+
+-- f(x) = -x + 21
 
 function mainMenuNavigateOptions()
 	if btnp(⬇️) then
