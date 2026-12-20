@@ -8,8 +8,8 @@ DELTATIME = nil -- global delta time
 TIMER = setmetatable({}, { __index = function() return 0 end }) -- Clever countdown timer helper - https://lynn.github.io/blog/pico-timers/
 
 DURATION = {
-	letter_flip = 0.07,
-	letter_flip_animation = 1
+	letter_flip = 0.075,
+	letter_flip_animation = 0.15
 }
 
 function calculateDeltaTime()
@@ -31,8 +31,10 @@ function _init()
 	for name, time in pairs(TIMER) do
 		TIMER[name] = 0
 	end
-
-	TIMER.letter_flip_animation = DURATION.letter_flip_animation
+	LOOP = 0
+	NAME = "wordsamoment"
+	RANDOM_LETTERS = {}
+	POSITION = { x = (128 / 2) - 14 / 2, y = 56 }
 end
 
 function _update60()
@@ -41,38 +43,58 @@ function _update60()
 end
 
 function _draw()
-	-- -- line(64, 0, 64, 127, 8)
-	-- -- line(0, 64, 127, 64, 8)
-	-- print("word", (128 / 2) - 14 / 2, 56, 7)
-	-- -- local x = print("word")
-	-- ?"samo"
-	-- ?"ment"
-	if TIMER.letter_flip_animation > 0 then
-		printRandomWords()
+	if LOOP < 12 then
+		drawAnimation(LOOP)
+		if TIMER.letter_flip_animation == 0 then
+			LOOP += 1
+			TIMER.letter_flip_animation = DURATION.letter_flip_animation
+		end
 	else
 		printLogo()
 	end
+end
 
-	-- ?x
+function drawAnimation(loop)
+	if TIMER.letter_flip == 0 then
+		cls(0)
+
+		printRandomWords()
+		-- name
+		-- rectfill(POSITION.x, POSITION.y, POSITION.x + (loop * 4) - 1, POSITION.y + 4, 8)
+
+		temp_x, temp_y = print(sub(NAME, 0, min(loop, 4)), POSITION.x, POSITION.y, 0)
+		rectfill(POSITION.x - 1, POSITION.y, temp_x - 1, temp_y - 2, 0)
+		print(sub(NAME, 0, min(loop, 4)), POSITION.x, POSITION.y, 7)
+
+		temp_x2, temp_y2 = print(sub(NAME, 5, min(loop, 8)), POSITION.x, POSITION.y + 6, 0)
+		rectfill(POSITION.x - 1, POSITION.y + 6, temp_x2 - 1, temp_y2 - 2, 0)
+		print(sub(NAME, 5, min(loop, 8)), POSITION.x, POSITION.y + 6, 7)
+
+		temp_x3, temp_y3 = print(sub(NAME, 9, min(loop, 12)), POSITION.x, POSITION.y + 12, 0)
+
+		rectfill(POSITION.x - 1, POSITION.y + 12, temp_x3 - 1, temp_y3 - 2, 0)
+		print(sub(NAME, 9, min(loop, 12)), POSITION.x, POSITION.y + 12, 7)
+
+		TIMER.letter_flip = DURATION.letter_flip
+		RANDOM_LETTERS = {}
+	end
 end
 
 function printRandomWords()
-	if TIMER.letter_flip == 0 then
-		cls(0)
-		local random_char_1 = flr(rnd(24) + 100)
-		local random_char_2 = flr(rnd(24) + 100)
-		local random_char_3 = flr(rnd(24) + 100)
-		local random_char_4 = flr(rnd(24) + 100)
-		print(chr(random_char_1, random_char_2, random_char_3, random_char_4), (128 / 2) - 14 / 2, 56, 6)
-		-- local x = print("word")
-		?chr(random_char_2, random_char_3, random_char_4, random_char_1)
-		?chr(random_char_3, random_char_4, random_char_1, random_char_2)
-		TIMER.letter_flip = DURATION.letter_flip
+	for x = 0, 11, 1 do
+		add(RANDOM_LETTERS, flr(rnd(25) + 97))
 	end
+
+	local random_string = chr(RANDOM_LETTERS[1], RANDOM_LETTERS[2], RANDOM_LETTERS[3], RANDOM_LETTERS[4], RANDOM_LETTERS[5], RANDOM_LETTERS[6], RANDOM_LETTERS[7], RANDOM_LETTERS[8], RANDOM_LETTERS[9], RANDOM_LETTERS[10], RANDOM_LETTERS[11], RANDOM_LETTERS[12])
+
+	print(sub(random_string, 1, 4), POSITION.x, POSITION.y, 6)
+	print(sub(random_string, 5, 8), POSITION.x, POSITION.y + 6, 6)
+	print(sub(random_string, 9, 12), POSITION.x, POSITION.y + 12, 6)
 end
 
 function printLogo()
 	cls(0)
+
 	print("word", (128 / 2) - 14 / 2, 56, 7)
 	-- local x = print("word")
 	?"samo"

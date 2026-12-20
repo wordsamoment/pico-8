@@ -63,6 +63,7 @@ function globalVariablesCreate()
 		vertical_speed = 0,
 		jump_speed = GAME.speed * 90,
 		current_sprite = 0,
+		current_color,
 		next_sprite_set_step = 2,
 		sprite_choice = 0,
 		jumping = false,

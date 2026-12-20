@@ -37,6 +37,28 @@ end
 
 function starsUpdate()
 end
+
+-- to generate stars rewrite
+-- function generateWall()
+-- 	if #WALLS < GAME.max_walls then
+-- 		local gap_position = (flr(rnd(11)) * 8) + 8
+-- 		local bricks = { 0, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128 }
+-- 		for i = 0, 3 do
+-- 			del(bricks, gap_position + (i * 8))
+-- 		end
+-- 		local wall = {
+-- 			x = 128,
+-- 			width = GAME.sprite_size,
+-- 			gap_position = gap_position,
+-- 			bricks = bricks,
+-- 			-- Shared x and width for top and bottom wall
+-- 			top_part = { y = WORLD.ceiling, height = gap_position },
+-- 			bottom_part = { y = gap_position + GAME.wall_gap, height = WORLD.floor }
+-- 		}
+-- 		add(WALLS, wall)
+-- 	end
+-- end
+
 ---- DRAWING -----------------------
 
 function starsDraw()

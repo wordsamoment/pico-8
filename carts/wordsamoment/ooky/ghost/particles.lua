@@ -24,8 +24,8 @@ function ghostParticlesMove()
 end
 
 ---- DRAWING -----------------------
-function ghostParticlesDraw()
+function ghostParticlesDraw(ghost_x, ghost_y)
 	for particle in all(GHOST_PARTICLES) do
-		pset(particle.x, particle.y, COLORS.grey)
+		pset(particle.x, particle.y, ghostGetCurrentColor(ghost_x, ghost_y))
 	end
 end

@@ -35,6 +35,7 @@ end
 
 function _draw()
 	cls(COLORS.black)
+
 	if MODE.main_menu then mainMenuModeDrw() end
 	if MODE.main_menu_to_gameplay then mainMenuTransitionToGameplayModeDrw() end
 	if MODE.gameplay then gameplayModeDrw() end
@@ -43,7 +44,7 @@ function _draw()
 	-- PRINT:log(MODE.main_menu)
 	-- PRINT:log(MODE.gameplay)
 	-- PRINT:log(MODE.game_over)
-	windowFrameDraw()
+	-- windowFrameDraw()
 	-- ghostDrawHitBox()
 end
 

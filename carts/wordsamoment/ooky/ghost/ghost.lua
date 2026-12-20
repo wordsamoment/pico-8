@@ -50,6 +50,10 @@ function ghostJump()
 	end
 end
 
+function ghostGetCurrentColor(ghost_x, ghost_y)
+	return pget(ghost_x + 2, ghost_y + 2)
+end
+
 function ghostUpdateSprite()
 	local sprite_offset = 0
 
@@ -75,8 +79,6 @@ end
 
 function ghostMainMenuAnimation()
 	GHOST.y = sin(time() / 2) * 4 + 50
-	-- GHOST.x_main_menu = cos(time() / 10) * 4 + 90
-	-- GHOST.x_main_menu = cos(time() / 2) + 90
 end
 
 function ghostCalculateBehavior()
@@ -90,13 +92,11 @@ end
 function ghostDeath()
 	sfx(1)
 	GHOST.current_sprite = 8
-	-- see what to do if sset is used in the end for sprite
 end
 
 function ghostDraw(x, y)
-	ghostParticlesDraw()
 	spr(GHOST.current_sprite, flr(x + 0.5), flr(y + 0.5))
-	-- probably always sprite 0 with sset.
+	ghostParticlesDraw(flr(x + 0.5), flr(y + 0.5))
 end
 
 function ghostDrawHitBox()
