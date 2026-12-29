@@ -1,20 +1,29 @@
 function globalVariablesCreate()
+	pal(0)
+
 	MODE = {
-		main_menu = true,
-		main_menu_to_gameplay = true,
-		gameplay = true,
+		studio_logo = false,
+		main_menu = false,
+		main_menu_to_gameplay = false,
+		high_score = false,
+		gameplay = false,
 		game_over = false
 	}
 
 	DURATION = {
 		main_menu_transition = 1.2,
 		main_menu_arrow_offset_animation = 0.5,
-		ghost_time_between_sprites = 0.2,
-		ghost_jumping = 0.4,
-		ghost_invisible = 3,
-		ghost_invisible_cooldown = 6,
+		ghost_main_menu_bob = 2,
+		ghost_time_between_sprites = 0.3,
+		ghost_jumping = 0.2,
+		ghost_invisible = 2,
+		ghost_invisible_cooldown = 10,
 		ghost_particle_spawn_time = 1,
-		skill_icon_animation = 1
+		ghost_particle_move_time = 0.5,
+		skill_icon_animation = 0.5,
+		star_spawn_time = 10,
+		star_color_time = 8,
+		star_radius_time = 5
 	}
 
 	MAIN_MENU = {
@@ -26,8 +35,7 @@ function globalVariablesCreate()
 			{ label = "new game", select_arrow_y = 48 },
 			{ label = "high scores", select_arrow_y = 60 },
 			{ label = "quit", select_arrow_y = 72 }
-		},
-		menu_text_style = { default = "\f3\^offf", focused = "\fb\^oaff" }
+		}
 	}
 
 	GAME = {
@@ -35,14 +43,16 @@ function globalVariablesCreate()
 		wall_gap = 32,
 		max_walls = 2,
 		over = false,
-		sprite_size = 7
+		sprite_size = 7,
+		difficulty = 1
 	}
 
 	WORLD = {
 		edge_left = 0,
 		edge_right = 127,
 		ceiling = 0,
-		floor = 127
+		floor = 127,
+		max_stars = 3
 	}
 
 	MOON = {
@@ -52,18 +62,19 @@ function globalVariablesCreate()
 	}
 
 	STARS = {}
+	CLOUDS = {}
 
 	WALLS = {}
 
 	GHOST = {
-		x = 64,
+		x = 30,
 		y = 50,
 		x_main_menu = 90,
 		size = 8,
 		vertical_speed = 0,
 		jump_speed = GAME.speed * 90,
 		current_sprite = 0,
-		current_color,
+		-- current_color,
 		next_sprite_set_step = 2,
 		sprite_choice = 0,
 		jumping = false,
@@ -75,8 +86,13 @@ function globalVariablesCreate()
 	GHOST_SKILL = { icon_y_offset = 0, circle_cooldown = { center_x = 10, center_y = 117, radius = 8, color = COLORS.white, points = {} } }
 
 	SCORE = { count = 0 }
+	-- and hs1,hs2,hs3 from cartdata
 
 	MUSIC = { stopped = true, fade = 2500, SONGS = { main_menu = 0 } }
+
+	CAMERA = {
+		intensity = 1
+	}
 
 	-- Reset all TIMERS to 0.
 	for name, time in pairs(TIMER) do
@@ -86,8 +102,11 @@ end
 
 function gameInit()
 	globalVariablesCreate()
-	setActiveMode("main_menu")
+	scoreGetFromCart()
+	setActiveMode("studio_logo")
 	generateWall()
+
+	environmentInit()
 end
 
 function isGameOver()

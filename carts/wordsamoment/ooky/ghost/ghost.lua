@@ -78,7 +78,9 @@ function ghostUpdateSprite()
 end
 
 function ghostMainMenuAnimation()
-	GHOST.y = sin(time() / 2) * 4 + 50
+	local elapsedTime = TIMER.ghost_main_menu_bob / DURATION.ghost_main_menu_bob
+	GHOST.y = sin(elapsedTime) * 4 + 50
+	resetTimer("ghost_main_menu_bob")
 end
 
 function ghostCalculateBehavior()

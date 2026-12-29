@@ -6,8 +6,8 @@
 -- CUSTOM PALLETE
 -- https://nerdyteachers.com/PICO-8/Palette/?c=WzAsMjcsMiwzLDIxLDUsNiw3LDE4LDI5LDE5LDExLDE2LDI2LDE0LDE3XQ==
 poke(0x5f2e, 1)
-pal({ [0] = 0, -5, 2, 3, -11, 5, 6, 7, -14, -3, -13, 11, -16, -6, 14, -15 }, 1)
-COLORS = { black = 0, jade = 1, dark_purple = 2, dark_green = 3, eggplant = 4, dirt_brown = 5, grey = 6, white = 7, plum = 8, mauve = 9, forest = 10, green = 11, onyx = 12, lime = 13, pink = 14, midnight = 15 }
+pal({ [0] = 0, -5, 2, 3, -11, 5, 6, 7, -14, -3, -13, 11, -16, 13, 14, -15 }, 1)
+COLORS = { black = 0, jade = 1, dark_purple = 2, dark_green = 3, eggplant = 4, dark_grey = 5, light_grey = 6, white = 7, plum = 8, mauve = 9, forest = 10, green = 11, onyx = 12, indigo = 13, pink = 14, midnight = 15 }
 
 DELTATIME = nil -- global delta time
 -- maybe have dedicated TIMER tables later.
@@ -26,6 +26,10 @@ function calculateTimers()
 		TIMER[name] = max(0, time - DELTATIME)
 		-- minus DELTATIME let's you write seconds as 1 not as 60
 		-- added "- DELTATIME" compared to lynn's to achieve this.
+	end
+
+	for name, time in pairs(WAM.TIMER) do
+		WAM.TIMER[name] = max(0, time - DELTATIME)
 	end
 end
 
@@ -83,3 +87,13 @@ MATH = {
 		return point
 	end
 }
+
+TEXT = {
+	style = { unfocused = "\f3\^offf", focused = "\fb\^oaff", default = "\fb\^o0ff" }
+}
+
+function resetTimer(timer)
+	if TIMER[timer] == 0 then
+		TIMER[timer] = DURATION[timer]
+	end
+end

@@ -86,3 +86,14 @@ Additionally, when X, Y are not specified, printing text below 122 causes the co
 PRINT returns the right-most x position that occurred while printing. This can be used to find out the width of some text by printing it off-screen:
 
 W = PRINT("HOGE", 0, -20) -- returns 16
+
+
+
+
+
+
+local n = i - 1
+local col = n % per_row
+local row = n \ per_row
+
+\ is whole division (integer)

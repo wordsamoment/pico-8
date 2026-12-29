@@ -5,6 +5,16 @@ function setActiveMode(mode)
 	MODE[mode] = true
 end
 
+-- Studio Logo mode
+function studioLogoModeUpd()
+	if WAM:isFinished() then setActiveMode("main_menu") end
+	if btnp(🅾️) or btnp(❎) then setActiveMode("main_menu") end
+end
+
+function studioLogoModeDrw()
+	WAM:renderLogoAnimation()
+end
+
 -- Main Menu mode
 function mainMenuModeUpd()
 	startMusic(0)
@@ -12,14 +22,33 @@ function mainMenuModeUpd()
 	mainMenuExecuteSelectedOption()
 	ghostUpdateSprite()
 	ghostMainMenuAnimation()
-	ghostParticlesSpawn(GHOST.x_main_menu)
+	ghostParticlesSpawn(GHOST.x_main_menu, GHOST.y)
 	ghostParticlesMove()
+	environmentUpdate()
 end
 
 function mainMenuModeDrw()
 	mainSceneDraw()
-	environmentUpdate()
+
 	mainMenuDraw()
+	ghostDraw(GHOST.x_main_menu, GHOST.y)
+end
+
+-- High Score mode
+function highScoreModeUpd()
+	ghostUpdateSprite()
+	ghostMainMenuAnimation()
+	ghostParticlesSpawn(GHOST.x_main_menu)
+	ghostParticlesMove()
+	scoreBackToMainMenu()
+	environmentUpdate()
+end
+
+function highScoreModeDrw()
+	mainSceneDraw()
+
+	mainMenuPrintGameName()
+	scoreHighScorePanelDraw()
 	ghostDraw(GHOST.x_main_menu, GHOST.y)
 end
 
@@ -30,18 +59,18 @@ function mainMenuTransitionToGameplayModeUpd()
 	ghostUpdateSprite()
 	ghostMainMenuAnimation()
 	ghostParticlesMove()
+	environmentUpdate()
 end
 
 function mainMenuTransitionToGameplayModeDrw()
 	mainSceneDraw()
-	environmentUpdate()
+
 	ghostDraw(GHOST.x, GHOST.y)
 	transitionMainMenuToGameplayDrw()
 end
 
 -- Gameplay mode
 function gameplayModeUpd()
-	calculateTimers()
 	environmentUpdate()
 	ghostParticlesSpawn(GHOST.x)
 	ghostParticlesMove()
@@ -49,7 +78,11 @@ function gameplayModeUpd()
 	ghostUpdateSprite()
 	wallCalculateBehavior()
 	scoreIncrease()
-	-- if isGameOver() then setActiveMode("game_over") end
+	setDifficulty()
+	if isGameOver() then
+		-- pal({ [0] = 1, -3, 4, 7, -8, 9, 2, 14, -7, -10, 8, 4, 5, 15, 14, -15 }, 1)
+		-- setActiveMode("game_over")
+	end
 end
 
 function gameplayModeDrw()
@@ -58,14 +91,21 @@ function gameplayModeDrw()
 	ghostDraw(GHOST.x, GHOST.y)
 	scoreDraw()
 	ghostInvisibleSkillIconDraw()
-	-- print(MODE.gameplay, 0, 50, COLORS.green)
 end
 
 -- Gameover mode
 function gameOverModeUpd()
-	if btnp(🅾️) then
+	cameraShake()
+	if btnp(❎) then
+		-- pal({ [0] = 0, -5, 2, 3, -11, 5, 6, 7, -14, -3, -13, 11, -16, 13, 14, -15 }, 1)
+		scoreSetToCart()
 		gameInit()
 		setActiveMode("gameplay") -- kinda mid cause gameInit sets it to main menu?
+	end
+	if btnp(🅾️) then
+		scoreSetToCart()
+		gameInit()
+		setActiveMode("main_menu")
 	end
 end
 
@@ -76,5 +116,6 @@ function gameOverModeDrw()
 	scoreDraw()
 	ghostInvisibleSkillIconDraw()
 	PRINT:inCenter("game over", 60, "big")
-	PRINT:inCenter("press 🅾️/z to retry", 80)
+	PRINT:inCenter(TEXT.style.default .. "❎/x:retry", 80)
+	PRINT:inCenter(TEXT.style.default .. "🅾️/z:main menu", 90)
 end
