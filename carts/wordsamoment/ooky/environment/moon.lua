@@ -22,7 +22,7 @@ function craterMoonUpdate()
 	if TIMER.moon_crater == 0 then
 		local craterX = flr(rnd(18) + 6)
 		local craterY = flr(rnd(20) + 39)
-		-- f(x) = 13 - x // f(7) = 13 - 7 = 6 (Grey) //  f(6) = 13 - 6 = 7 (White) in current color selection. (utilities.lua COLORS)
+		-- f(x) = 13 - x // f(7) = 13 - 7 = 6 (gray) //  f(6) = 13 - 6 = 7 (White) in current color selection. (utilities.lua COLORS)
 		sset(craterX, craterY, 13 - sget(craterX, craterY))
 
 		TIMER.moon_crater = MOON.crater.duration

@@ -32,24 +32,20 @@ function moveWall()
 end
 
 function respawnWall()
-	-- Level 1
-	if GAME.difficulty == 1 then
-		if WALLS[1].x + WALLS[1].width == 0 then
-			del(WALLS, WALLS[1])
-			generateWall()
-		end
+	if WALLS[1].x + WALLS[1].width == 0 then
+		del(WALLS, WALLS[1])
+		generateWall()
 	end
+	if WALLS[1].x + WALLS[1].width == 64 then
+		generateWall()
+	end
+	-- -- Level 1
+	-- if GAME.difficulty == 1 then
+	-- end
 
-	-- Level 2
-	if GAME.difficulty == 2 then
-		if WALLS[1].x + WALLS[1].width == 0 then
-			del(WALLS, WALLS[1])
-			generateWall()
-		end
-		if WALLS[1].x + WALLS[1].width == 64 then
-			generateWall()
-		end
-	end
+	-- -- Level 2
+	-- if GAME.difficulty == 2 then
+	-- end
 end
 
 function wallCalculateBehavior()

@@ -24,7 +24,7 @@ function cloudsDraw()
 	-- fillp(0x8107)
 	ovalfill(CLOUDS[1].x1 + 5, CLOUDS[1].y1 + 3, CLOUDS[1].x2 + 5, CLOUDS[1].y2 + 3, 0x60)
 	fillp()
-	-- ovalfill(CLOUDS[1].x1, CLOUDS[1].y1, CLOUDS[1].x2, (CLOUDS[1].y1 + CLOUDS[1].y2) / 1.5 COLORS.dark_grey)
+	-- ovalfill(CLOUDS[1].x1, CLOUDS[1].y1, CLOUDS[1].x2, (CLOUDS[1].y1 + CLOUDS[1].y2) / 1.5 COLORS.dark_gray)
 
-	-- oval(CLOUDS[1].x1, CLOUDS[1].y1, CLOUDS[1].x2, CLOUDS[1].y2, COLORS.dark_grey)
+	-- oval(CLOUDS[1].x1, CLOUDS[1].y1, CLOUDS[1].x2, CLOUDS[1].y2, COLORS.dark_gray)
 end

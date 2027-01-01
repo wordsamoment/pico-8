@@ -21,9 +21,9 @@ function globalVariablesCreate()
 		ghost_particle_spawn_time = 1,
 		ghost_particle_move_time = 0.5,
 		skill_icon_animation = 0.5,
-		star_spawn_time = 10,
-		star_color_time = 8,
-		star_radius_time = 5
+		star_spawn_time = 1,
+		star_color_time = 1,
+		star_radius_time = 0.5
 	}
 
 	MAIN_MENU = {
@@ -52,7 +52,8 @@ function globalVariablesCreate()
 		edge_right = 127,
 		ceiling = 0,
 		floor = 127,
-		max_stars = 3
+		max_stars = 3,
+		star_palette = { COLORS.lemon, COLORS.indigo, COLORS.plum }
 	}
 
 	MOON = {
@@ -63,7 +64,6 @@ function globalVariablesCreate()
 
 	STARS = {}
 	CLOUDS = {}
-
 	WALLS = {}
 
 	GHOST = {
@@ -80,9 +80,7 @@ function globalVariablesCreate()
 		jumping = false,
 		invisible = false
 	}
-
 	GHOST_PARTICLES = {}
-
 	GHOST_SKILL = { icon_y_offset = 0, circle_cooldown = { center_x = 10, center_y = 117, radius = 8, color = COLORS.white, points = {} } }
 
 	SCORE = { count = 0 }
